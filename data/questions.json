@@ -1,0 +1,12 @@
+[
+  {"id":  1, "topic":  "Python", "question":"Which method adds an element to the end of a list?" ,"answer": "append"},
+  {"id":  2, "topic":  "Python", "question":"What is the index of the first element in a list?" ,"answer": "0"},
+  {"id":  3, "topic":  "Python", "question":"Which keyword is used to define a function in Python?" ,"answer": "def"},
+  {"id":  4, "topic":  "Python", "question":"Which method allows len() to work with a custom class?" ,"answer": "__len__"},
+  {"id":  5, "topic":  "Python", "question":"Which function calls the parent class constructor?" ,"answer": "super"},
+  {"id":  6, "topic":  "Java", "question":"Which keyword is used to declare an integer variable?" ,"answer": "int"},
+  {"id":  7, "topic":  "Java", "question":"What is the index of the first element in an array?" ,"answer": "0"},
+  {"id":  8, "topic":  "Java", "question":"Which keyword is used to return a value from a method?" ,"answer": "return"},
+  {"id":  9, "topic":  "Java", "question":"Which keyword is used to create an object?" ,"answer": "new"},
+  {"id":  10, "topic":  "Java", "question":"Which keyword is used for inheritance in Java?" ,"answer": "extends"}
+]
