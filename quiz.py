@@ -3,7 +3,8 @@ from questions import load_questions
 
 
 def check_answer(user_answer, correct_answer):
-    """Check if the user's answer matches the correct answer, ignoring case and extra spaces."""
+    """Check if the answer is correct"""
+
     user_answer = user_answer.lower().strip()
     correct_answer = correct_answer.lower().strip()
 
@@ -11,7 +12,8 @@ def check_answer(user_answer, correct_answer):
 
 
 def run_quiz(questions):
-    """Ask the questions in random order and return the number of correct answers."""
+    """Ask the questions and return the score"""
+
     random.shuffle(questions)
 
     score = 0

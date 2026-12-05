@@ -1,6 +1,8 @@
 import json
 
+
 class Question:
+    """Represents a quiz question"""
 
     def __init__(self, question_id, topic, question, answer):
         self.id = question_id
@@ -10,6 +12,8 @@ class Question:
 
 
 def load_questions(path):
+    """Load quiz questions from a JSON file"""
+
     questions = []
 
     with open(path, encoding="utf-8") as file:
