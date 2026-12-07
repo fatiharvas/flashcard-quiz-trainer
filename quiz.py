@@ -4,7 +4,6 @@ from questions import load_questions
 
 def check_answer(user_answer, correct_answer):
     """Check if the answer is correct"""
-
     user_answer = user_answer.lower().strip()
     correct_answer = correct_answer.lower().strip()
 
@@ -13,7 +12,6 @@ def check_answer(user_answer, correct_answer):
 
 def run_quiz(questions):
     """Ask the questions and return the score"""
-
     random.shuffle(questions)
 
     score = 0
