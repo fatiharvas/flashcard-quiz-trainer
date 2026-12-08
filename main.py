@@ -1,5 +1,6 @@
 from questions import load_questions
 from quiz import run_quiz
+from history import load_history, save_result
 
 
 def show_menu():
@@ -10,7 +11,8 @@ def show_menu():
     print("    ╠══════════════════════════════════╣")
     print("    ║                                  ║")
     print("    ║       [1]  Start Quiz            ║")
-    print("    ║       [2]  Exit                  ║")
+    print("    ║       [2]  Score History         ║")
+    print("    ║       [3]  Exit                  ║")
     print("    ║                                  ║")
     print("    ╚══════════════════════════════════╝")
     print()
@@ -21,13 +23,29 @@ def start_quiz():
     print("\nQuiz started!")
 
     questions = load_questions("data/questions.json")
-    run_quiz(questions)
+    correct = run_quiz(questions)
+
+    save_result("data/history.json", correct, len(questions))
 
     print("\nQuiz completed!")
 
 
+def show_history():
+    """Display the history"""
+    history = load_history("data/history.json")
+
+    if not history:
+        print("\nNo history yet")
+        return
+
+    for record in history:
+        print(f"\nDate: {record['date']}")
+        print(f"Correct: {record['correct']}")
+        print(f"Total: {record['total']}")
+
+
 def main():
-    """Run the main program loop."""
+    """Run the main program loop"""
     while True:
         show_menu()
         choice = input("Select an option: ").strip()
@@ -36,11 +54,14 @@ def main():
             start_quiz()
 
         elif choice == "2":
+            show_history()
+
+        elif choice == "3":
             print("\nGoodbye!")
             break
 
         else:
-            print("\nInvalid choice. Please enter 1 or 2.")
+            print("\nInvalid choice. Please enter 1, 2 or 3.")
 
 
 if __name__ == "__main__":
