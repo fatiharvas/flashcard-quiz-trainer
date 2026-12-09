@@ -4,18 +4,17 @@ from history import load_history, save_result
 
 
 def show_menu():
-    """Display the menu"""
+    """Display the main menu"""
     print()
-    print("    ╔══════════════════════════════════╗")
-    print("    ║          QUIZ APPLICATION        ║")
-    print("    ╠══════════════════════════════════╣")
-    print("    ║                                  ║")
-    print("    ║       [1]  Start Quiz            ║")
-    print("    ║       [2]  Score History         ║")
-    print("    ║       [3]  Exit                  ║")
-    print("    ║                                  ║")
-    print("    ╚══════════════════════════════════╝")
-    print()
+    print("╭──────────────────────────────────╮")
+    print("│         QUIZ APPLICATION         │")
+    print("├──────────────────────────────────┤")
+    print("│                                  │")
+    print("│  1 ▸ Start Quiz                  │")
+    print("│  2 ▸ Score History               │")
+    print("│  3 ▸ Exit                        │")
+    print("│                                  │")
+    print("├──────────────────────────────────┤")
 
 
 def start_quiz():
@@ -48,7 +47,8 @@ def main():
     """Run the main program loop"""
     while True:
         show_menu()
-        choice = input("Select an option: ").strip()
+        choice = input("│  Select an option (1-3): ").strip()
+        print("╰──────────────────────────────────╯")
 
         if choice == "1":
             start_quiz()
