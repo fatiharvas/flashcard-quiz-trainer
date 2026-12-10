@@ -1,5 +1,6 @@
 import random
 from questions import load_questions
+from history import update_wrong_count
 
 
 def check_answer(user_answer, correct_answer):
@@ -10,7 +11,18 @@ def check_answer(user_answer, correct_answer):
     return user_answer == correct_answer
 
 
-def run_quiz(questions):
+def build_quiz_list(questions, wrong_counts):
+    """Repeat questions based on wrong counts"""
+    quiz_list = []
+
+    for question in questions:
+        wrong_count = wrong_counts.get(str(question.id), 0)
+        quiz_list.extend(([question] * (wrong_count + 1)))
+
+    return quiz_list
+
+
+def run_quiz(questions, wrong_counts):
     """Ask the questions and return the score"""
     random.shuffle(questions)
 
@@ -20,7 +32,10 @@ def run_quiz(questions):
         print(question.question)
         answer = input("Your answer: ")
 
-        if check_answer(answer, question.answer):
+        is_correct = check_answer(answer, question.answer)
+        update_wrong_count(wrong_counts, question.id, is_correct)
+
+        if is_correct:
             score += 1
             print("Correct!")
         else:
@@ -32,4 +47,4 @@ def run_quiz(questions):
 
 if __name__ == "__main__":
     loaded_questions = load_questions("data/questions.json")
-    run_quiz(loaded_questions)
+    run_quiz(loaded_questions, {})

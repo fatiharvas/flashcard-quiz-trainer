@@ -1,6 +1,6 @@
 from questions import load_questions
-from quiz import run_quiz
-from history import load_history, save_result
+from quiz import run_quiz, build_quiz_list
+from history import load_history, save_result, load_wrong_counts, save_wrong_counts
 
 
 def show_menu():
@@ -22,9 +22,16 @@ def start_quiz():
     print("\nQuiz started!")
 
     questions = load_questions("data/questions.json")
-    correct = run_quiz(questions)
 
-    save_result("data/history.json", correct, len(questions))
+    wrong_counts = load_wrong_counts("data/wrong_counts.json")
+
+    quiz_questions = build_quiz_list(questions, wrong_counts)
+
+    correct = run_quiz(quiz_questions, wrong_counts)
+
+    save_wrong_counts("data/wrong_counts.json", wrong_counts)
+
+    save_result("data/history.json", correct, len(quiz_questions))
 
     print("\nQuiz completed!")
 
