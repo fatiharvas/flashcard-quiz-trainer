@@ -12,16 +12,26 @@ class Question:
 
 def load_questions(path):
     """Load quiz questions from a JSON file"""
-    questions = []
+    try:
+        questions = []
 
-    with open(path, encoding="utf-8") as file:
-        data = json.load(file)
+        with open(path, encoding="utf-8") as file:
+            data = json.load(file)
 
-    for item in data:
-        question = Question(item["id"], item["topic"], item["question"], item["answer"])
-        questions.append(question)
+        for item in data:
+            question = Question(
+                item["id"],
+                item["topic"],
+                item["question"],
+                item["answer"]
+            )
 
-    return questions
+            questions.append(question)
+
+        return questions
+
+    except (FileNotFoundError, json.JSONDecodeError, KeyError):
+        return []
 
 
 if __name__ == "__main__":

@@ -23,6 +23,10 @@ def start_quiz():
 
     questions = load_questions("data/questions.json")
 
+    if not questions:
+        print("\nNo questions available!")
+        return
+
     wrong_counts = load_wrong_counts("data/wrong_counts.json")
 
     quiz_questions = build_quiz_list(questions, wrong_counts)

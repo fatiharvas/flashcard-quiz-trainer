@@ -8,7 +8,7 @@ def load_history(path):
         with open(path, "r", encoding="utf-8") as file:
             return json.load(file)
 
-    except FileNotFoundError:
+    except (FileNotFoundError, json.JSONDecodeError):
         return []
 
 
@@ -18,7 +18,7 @@ def load_wrong_counts(path):
         with open(path, "r", encoding="utf-8") as file:
             return json.load(file)
 
-    except FileNotFoundError:
+    except (FileNotFoundError, json.JSONDecodeError):
         return {}
 
 
