@@ -29,11 +29,15 @@ def save_wrong_counts(path, counts):
 
 
 def update_wrong_count(counts, question_id, is_correct):
-    """Add one to the wrong count of a question"""
+    """Update the wrong count of a question"""
     question_id = str(question_id)
 
-    if not is_correct:
-        counts[question_id] = counts.get(question_id, 0) + 1
+    current_count = counts.get(question_id, 0)
+
+    if is_correct:
+        counts[question_id] = max(0, current_count - 1)
+    else:
+        counts[question_id] = min(3, current_count + 1)
 
     return counts
 
