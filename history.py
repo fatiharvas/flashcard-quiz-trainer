@@ -42,6 +42,54 @@ def update_wrong_count(counts, question_id, is_correct):
     return counts
 
 
+def load_topic_stats(path):
+    """Load topic statistics from a JSON file"""
+    try:
+        with open(path, "r", encoding="utf-8") as file:
+            return json.load(file)
+
+    except (FileNotFoundError, json.JSONDecodeError):
+        return {}
+
+
+def save_topic_stats(path, stats):
+    """Save topic statistics to a JSON file"""
+    with open(path, "w", encoding="utf-8") as file:
+        json.dump(stats, file, indent=4, ensure_ascii=False)
+
+
+def update_topic_stats(stats, topic, is_correct):
+    """Update topic statistics of a topic"""
+    if topic not in stats:
+        stats[topic] = {
+            "correct": 0,
+            "total": 0
+        }
+
+    stats[topic]["total"] += 1
+
+    if is_correct:
+        stats[topic]["correct"] += 1
+
+    return stats
+
+
+def topic_percentages(stats):
+    """Calculate correct answer percentages for each topic"""
+    percentages = {}
+
+    for topic, data in stats.items():
+        total = data["total"]
+        correct = data["correct"]
+
+        if total == 0:
+            percentages[topic] = 0
+        else:
+            percentages[topic] = (correct / total) * 100
+
+    return percentages
+
+
 def save_result(path, correct, total):
     """Add a new quiz result to the history file"""
     history = load_history(path)

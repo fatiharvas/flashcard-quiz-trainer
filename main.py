@@ -1,6 +1,7 @@
 from questions import load_questions
 from quiz import run_quiz, build_quiz_list
-from history import load_history, save_result, load_wrong_counts, save_wrong_counts
+from history import load_history, save_result, load_wrong_counts, save_wrong_counts, load_topic_stats, save_topic_stats, \
+    topic_percentages
 
 
 def show_menu():
@@ -12,7 +13,8 @@ def show_menu():
     print("│                                  │")
     print("│  1 ▸ Start Quiz                  │")
     print("│  2 ▸ Score History               │")
-    print("│  3 ▸ Exit                        │")
+    print("│  3 ▸ Topic Stats                 │")
+    print("│  4 ▸ Exit                        │")
     print("│                                  │")
     print("├──────────────────────────────────┤")
 
@@ -29,11 +31,15 @@ def start_quiz():
 
     wrong_counts = load_wrong_counts("data/wrong_counts.json")
 
+    stats = load_topic_stats("data/topic_stats.json")
+
     quiz_questions = build_quiz_list(questions, wrong_counts)
 
-    correct = run_quiz(quiz_questions, wrong_counts)
+    correct = run_quiz(quiz_questions, wrong_counts, stats)
 
     save_wrong_counts("data/wrong_counts.json", wrong_counts)
+
+    save_topic_stats("data/topic_stats.json", stats)
 
     save_result("data/history.json", correct, len(quiz_questions))
 
@@ -54,11 +60,24 @@ def show_history():
         print(f"Total: {record['total']}")
 
 
+def show_topic_stats():
+    """Display the topic stats"""
+    stats = load_topic_stats("data/topic_stats.json")
+    percentages = topic_percentages(stats)
+
+    if not stats:
+        print("\nNo topic stats yet")
+        return
+
+    for topic, percentage in percentages.items():
+        print(f"\n{topic}: {percentage:.1f}%")
+
+
 def main():
     """Run the main program loop"""
     while True:
         show_menu()
-        choice = input("│  Select an option (1-3): ").strip()
+        choice = input("│  Select an option (1-4): ").strip()
         print("╰──────────────────────────────────╯")
 
         if choice == "1":
@@ -68,11 +87,14 @@ def main():
             show_history()
 
         elif choice == "3":
+            show_topic_stats()
+
+        elif choice == "4":
             print("\nGoodbye!")
             break
 
         else:
-            print("\nInvalid choice. Please enter 1, 2 or 3.")
+            print("\nInvalid choice. Please enter 1, 2, 3 or 4.")
 
 
 if __name__ == "__main__":

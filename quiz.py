@@ -1,6 +1,6 @@
 import random
 from questions import load_questions
-from history import update_wrong_count
+from history import update_wrong_count, update_topic_stats
 
 
 def check_answer(user_answer, correct_answer):
@@ -22,7 +22,7 @@ def build_quiz_list(questions, wrong_counts):
     return quiz_list
 
 
-def run_quiz(questions, wrong_counts):
+def run_quiz(questions, wrong_counts, topic_stats):
     """Ask the questions and return the score"""
     random.shuffle(questions)
 
@@ -34,6 +34,7 @@ def run_quiz(questions, wrong_counts):
 
         is_correct = check_answer(answer, question.answer)
         update_wrong_count(wrong_counts, question.id, is_correct)
+        update_topic_stats(topic_stats, question.topic, is_correct)
 
         if is_correct:
             score += 1
@@ -47,4 +48,4 @@ def run_quiz(questions, wrong_counts):
 
 if __name__ == "__main__":
     loaded_questions = load_questions("data/questions.json")
-    run_quiz(loaded_questions, {})
+    run_quiz(loaded_questions, {}, {})
