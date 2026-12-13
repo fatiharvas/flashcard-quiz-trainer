@@ -63,8 +63,8 @@
     {
         "id": 11,
         "topic": "Java",
-        "question": "Which primitive data type is a 32-bit integer?",
-        "answer": "int"
+        "question": "Which String method returns the number of characters in a string?",
+        "answer": "length"
     },
     {
         "id": 12,
@@ -124,14 +124,14 @@
     {
         "id": 21,
         "topic": "C++",
-        "question": "Which keyword declares the most common integer type?",
-        "answer": "int"
+        "question": "Which standard library container follows the last-in, first-out (LIFO) principle?",
+        "answer": "stack"
     },
     {
         "id": 22,
         "topic": "C++",
-        "question": "Which keyword defines a type whose members are private by default?",
-        "answer": "class"
+        "question": "Which operator is used to access an element of an array using its index?",
+        "answer": "[]"
     },
     {
         "id": 23,
@@ -172,8 +172,8 @@
     {
         "id": 29,
         "topic": "C++",
-        "question": "Which loop keyword takes only a condition inside its parentheses?",
-        "answer": "while"
+        "question": "Which stream manipulator inserts a newline and flushes the output stream?",
+        "answer": "endl"
     },
     {
         "id": 30,
