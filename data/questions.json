@@ -63,7 +63,7 @@
     {
         "id": 11,
         "topic": "Java",
-        "question": "Which primitive data type stores whole numbers?",
+        "question": "Which primitive data type is a 32-bit integer?",
         "answer": "int"
     },
     {
@@ -124,13 +124,13 @@
     {
         "id": 21,
         "topic": "C++",
-        "question": "Which keyword declares a variable that stores whole numbers?",
+        "question": "Which keyword declares the most common integer type?",
         "answer": "int"
     },
     {
         "id": 22,
         "topic": "C++",
-        "question": "Which keyword defines a user-defined class?",
+        "question": "Which keyword defines a type whose members are private by default?",
         "answer": "class"
     },
     {
@@ -172,7 +172,7 @@
     {
         "id": 29,
         "topic": "C++",
-        "question": "Which keyword is used to create a loop that continues while a condition is true?",
+        "question": "Which loop keyword takes only a condition inside its parentheses?",
         "answer": "while"
     },
     {
