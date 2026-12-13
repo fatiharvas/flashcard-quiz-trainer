@@ -1,12 +1,184 @@
 [
-  {"id":  1, "topic":  "Python", "question":"Which method adds an element to the end of a list?" ,"answer": "append"},
-  {"id":  2, "topic":  "Python", "question":"What is the index of the first element in a list?" ,"answer": "0"},
-  {"id":  3, "topic":  "Python", "question":"Which keyword is used to define a function in Python?" ,"answer": "def"},
-  {"id":  4, "topic":  "Python", "question":"Which method allows len() to work with a custom class?" ,"answer": "__len__"},
-  {"id":  5, "topic":  "Python", "question":"Which function calls the parent class constructor?" ,"answer": "super"},
-  {"id":  6, "topic":  "Java", "question":"Which keyword is used to declare an integer variable?" ,"answer": "int"},
-  {"id":  7, "topic":  "Java", "question":"What is the index of the first element in an array?" ,"answer": "0"},
-  {"id":  8, "topic":  "Java", "question":"Which keyword is used to return a value from a method?" ,"answer": "return"},
-  {"id":  9, "topic":  "Java", "question":"Which keyword is used to create an object?" ,"answer": "new"},
-  {"id":  10, "topic":  "Java", "question":"Which keyword is used for inheritance in Java?" ,"answer": "extends"}
+    {
+        "id": 1,
+        "topic": "Python",
+        "question": "Which method adds an element to the end of a list?",
+        "answer": "append"
+    },
+    {
+        "id": 2,
+        "topic": "Python",
+        "question": "What is the index of the first element in a list?",
+        "answer": "0"
+    },
+    {
+        "id": 3,
+        "topic": "Python",
+        "question": "Which keyword is used to define a function?",
+        "answer": "def"
+    },
+    {
+        "id": 4,
+        "topic": "Python",
+        "question": "Which special method returns the length of a custom object?",
+        "answer": "__len__"
+    },
+    {
+        "id": 5,
+        "topic": "Python",
+        "question": "Which built-in function converts a value to an integer?",
+        "answer": "int"
+    },
+    {
+        "id": 6,
+        "topic": "Python",
+        "question": "Which method removes the last element from a list?",
+        "answer": "pop"
+    },
+    {
+        "id": 7,
+        "topic": "Python",
+        "question": "Which keyword is used to define a class?",
+        "answer": "class"
+    },
+    {
+        "id": 8,
+        "topic": "Python",
+        "question": "Which keyword is used to handle an exception?",
+        "answer": "except"
+    },
+    {
+        "id": 9,
+        "topic": "Python",
+        "question": "Which built-in function returns the largest value in an iterable?",
+        "answer": "max"
+    },
+    {
+        "id": 10,
+        "topic": "Python",
+        "question": "Which method converts a string to lowercase?",
+        "answer": "lower"
+    },
+
+    {
+        "id": 11,
+        "topic": "Java",
+        "question": "Which primitive data type stores whole numbers?",
+        "answer": "int"
+    },
+    {
+        "id": 12,
+        "topic": "Java",
+        "question": "What is the index of the first element in an array?",
+        "answer": "0"
+    },
+    {
+        "id": 13,
+        "topic": "Java",
+        "question": "Which keyword sends a value back from a method?",
+        "answer": "return"
+    },
+    {
+        "id": 14,
+        "topic": "Java",
+        "question": "Which keyword creates a new object?",
+        "answer": "new"
+    },
+    {
+        "id": 15,
+        "topic": "Java",
+        "question": "Which keyword allows a class to inherit another class?",
+        "answer": "extends"
+    },
+    {
+        "id": 16,
+        "topic": "Java",
+        "question": "Which keyword declares a class that cannot be instantiated directly?",
+        "answer": "abstract"
+    },
+    {
+        "id": 17,
+        "topic": "Java",
+        "question": "Which keyword prevents a variable from being reassigned?",
+        "answer": "final"
+    },
+    {
+        "id": 18,
+        "topic": "Java",
+        "question": "Which keyword is used to implement an interface?",
+        "answer": "implements"
+    },
+    {
+        "id": 19,
+        "topic": "Java",
+        "question": "Which keyword handles an exception after a try block?",
+        "answer": "catch"
+    },
+    {
+        "id": 20,
+        "topic": "Java",
+        "question": "Which keyword defines a method or variable belonging to the class itself?",
+        "answer": "static"
+    },
+
+    {
+        "id": 21,
+        "topic": "C++",
+        "question": "Which keyword declares a variable that stores whole numbers?",
+        "answer": "int"
+    },
+    {
+        "id": 22,
+        "topic": "C++",
+        "question": "Which keyword defines a user-defined class?",
+        "answer": "class"
+    },
+    {
+        "id": 23,
+        "topic": "C++",
+        "question": "Which operator accesses a member through a pointer?",
+        "answer": "->"
+    },
+    {
+        "id": 24,
+        "topic": "C++",
+        "question": "Which keyword allocates memory dynamically?",
+        "answer": "new"
+    },
+    {
+        "id": 25,
+        "topic": "C++",
+        "question": "Which keyword releases dynamically allocated memory?",
+        "answer": "delete"
+    },
+    {
+        "id": 26,
+        "topic": "C++",
+        "question": "Which keyword declares a variable whose value cannot be modified?",
+        "answer": "const"
+    },
+    {
+        "id": 27,
+        "topic": "C++",
+        "question": "Which access specifier allows class members to be accessed from anywhere?",
+        "answer": "public"
+    },
+    {
+        "id": 28,
+        "topic": "C++",
+        "question": "Which keyword defines a generic programming template?",
+        "answer": "template"
+    },
+    {
+        "id": 29,
+        "topic": "C++",
+        "question": "Which keyword is used to create a loop that continues while a condition is true?",
+        "answer": "while"
+    },
+    {
+        "id": 30,
+        "topic": "C++",
+        "question": "Which keyword indicates that a function does not return a value?",
+        "answer": "void"
+    }
 ]
