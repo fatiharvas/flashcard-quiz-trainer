@@ -18,7 +18,20 @@ def load_questions(path):
         with open(path, encoding="utf-8") as file:
             data = json.load(file)
 
+        if not isinstance(data, list):
+            return []
+
         for item in data:
+            if not isinstance(item, dict):
+                return []
+
+            if (
+                    not isinstance(item["question"], str)
+                    or not isinstance(item["topic"], str)
+                    or not isinstance(item["answer"], str)
+            ):
+                return []
+
             question = Question(
                 item["id"],
                 item["topic"],
@@ -30,7 +43,7 @@ def load_questions(path):
 
         return questions
 
-    except (FileNotFoundError, json.JSONDecodeError, KeyError):
+    except (FileNotFoundError, ValueError, KeyError):
         return []
 
 

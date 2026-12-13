@@ -44,7 +44,7 @@
     {
         "id": 8,
         "topic": "Python",
-        "question": "Which keyword is used to handle an exception?",
+        "question": "Which keyword catches an exception after a try block?",
         "answer": "except"
     },
     {
@@ -166,7 +166,7 @@
     {
         "id": 28,
         "topic": "C++",
-        "question": "Which keyword defines a generic programming template?",
+        "question": "Which keyword is used for generic programming?",
         "answer": "template"
     },
     {
