@@ -12,3 +12,7 @@ venv/
 # Test and coverage files
 .pytest_cache/
 .coverage
+
+#Data files
+data/topic_stats.json
+data/history.json
