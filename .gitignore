@@ -16,3 +16,4 @@ venv/
 #Data files
 data/topic_stats.json
 data/history.json
+data/wrong_counts.json
