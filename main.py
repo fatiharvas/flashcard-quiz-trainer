@@ -35,7 +35,16 @@ def start_quiz():
 
     quiz_questions = build_quiz_list(questions, wrong_counts)
 
-    correct = run_quiz(quiz_questions, wrong_counts, stats)
+    try:
+        correct = run_quiz(quiz_questions, wrong_counts, stats)
+
+    except KeyboardInterrupt:
+        print("\nQuiz interrupted!")
+
+        save_wrong_counts("data/wrong_counts.json", wrong_counts)
+        save_topic_stats("data/topic_stats.json", stats)
+
+        return
 
     save_wrong_counts("data/wrong_counts.json", wrong_counts)
 
