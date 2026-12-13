@@ -29,7 +29,7 @@ def run_quiz(questions, wrong_counts, topic_stats):
     score = 0
 
     for question in questions:
-        print(question.question)
+        print(f"[{question.topic}] {question.question}")
         answer = input("Your answer: ")
 
         is_correct = check_answer(answer, question.answer)
