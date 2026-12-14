@@ -29,8 +29,11 @@ def run_quiz(questions, wrong_counts, topic_stats):
     score = 0
 
     for question in questions:
-        print(f"[{question.topic}] {question.question}")
+        print(f"[{question.topic}] {question.question} (q: quit, ?: don't know)")
         answer = input("Your answer: ")
+
+        if answer.strip().lower() == "q":
+            return None
 
         is_correct = check_answer(answer, question.answer)
         update_wrong_count(wrong_counts, question.id, is_correct)

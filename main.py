@@ -55,6 +55,17 @@ def start_quiz():
 
         return
 
+    if correct is None:
+        print("\nQuiz exited!")
+
+        if not wrong_counts_corrupt:
+            save_wrong_counts("data/wrong_counts.json", wrong_counts)
+
+        if not stats_corrupt:
+            save_topic_stats("data/topic_stats.json", stats)
+
+        return
+
     if not wrong_counts_corrupt:
         save_wrong_counts("data/wrong_counts.json", wrong_counts)
 
