@@ -2,24 +2,89 @@ import json
 from datetime import datetime
 
 
-def load_history(path):
-    """Load old quiz results from a JSON file"""
+def load_json(path, expected_type, empty_value):
+    """Load JSON data and report whether the file is malformed"""
     try:
         with open(path, "r", encoding="utf-8") as file:
-            return json.load(file)
+            data = json.load(file)
+    except FileNotFoundError:
+        return empty_value, False
+    except ValueError:
+        return empty_value, True
 
-    except (FileNotFoundError, json.JSONDecodeError):
-        return []
+    if not isinstance(data, expected_type):
+        return empty_value, True
+
+    return data, False
+
+
+def is_valid_history(history):
+    """Check if the history is valid"""
+    for record in history:
+        if not isinstance(record, dict):
+            return False
+
+        if (
+                "date" not in record
+                or "correct" not in record
+                or "total" not in record
+        ):
+            return False
+
+    return True
+
+
+def is_valid_wrong_count(counts):
+    """Check if the wrong count is valid"""
+    for count in counts.values():
+        if not isinstance(count, int):
+            return False
+
+    return True
+
+
+def is_valid_topic_stats(stats):
+    """Check if the topic stats are valid"""
+    for topic_data in stats.values():
+        if not isinstance(topic_data, dict):
+            return False
+
+        if "correct" not in topic_data or "total" not in topic_data:
+            return False
+
+        if (
+                not isinstance(topic_data["correct"], int)
+                or not isinstance(topic_data["total"], int)
+        ):
+            return False
+
+    return True
+
+
+def load_history(path):
+    """Load old quiz results from a JSON file"""
+    history, is_corrupt = load_json(path, list, [])
+
+    if is_corrupt:
+        return history, True
+
+    if not is_valid_history(history):
+        return [], True
+
+    return history, False
 
 
 def load_wrong_counts(path):
     """Load wrong counts from a JSON file"""
-    try:
-        with open(path, "r", encoding="utf-8") as file:
-            return json.load(file)
+    counts, is_corrupt = load_json(path, dict, {})
 
-    except (FileNotFoundError, json.JSONDecodeError):
-        return {}
+    if is_corrupt:
+        return counts, True
+
+    if not is_valid_wrong_count(counts):
+        return {}, True
+
+    return counts, False
 
 
 def save_wrong_counts(path, counts):
@@ -44,12 +109,15 @@ def update_wrong_count(counts, question_id, is_correct):
 
 def load_topic_stats(path):
     """Load topic statistics from a JSON file"""
-    try:
-        with open(path, "r", encoding="utf-8") as file:
-            return json.load(file)
+    stats, is_corrupt = load_json(path, dict, {})
 
-    except (FileNotFoundError, json.JSONDecodeError):
-        return {}
+    if is_corrupt:
+        return stats, True
+
+    if not is_valid_topic_stats(stats):
+        return {}, True
+
+    return stats, False
 
 
 def save_topic_stats(path, stats):
@@ -92,7 +160,10 @@ def topic_percentages(stats):
 
 def save_result(path, correct, total):
     """Add a new quiz result to the history file"""
-    history = load_history(path)
+    history, is_corrupt = load_history(path)
+
+    if is_corrupt:
+        return False
 
     result = {
         "date": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
@@ -104,3 +175,5 @@ def save_result(path, correct, total):
 
     with open(path, "w", encoding="utf-8") as file:
         json.dump(history, file, indent=4, ensure_ascii=False)
+
+    return True

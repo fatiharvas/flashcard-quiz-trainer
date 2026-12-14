@@ -29,9 +29,15 @@ def start_quiz():
         print("\nNo questions available!")
         return
 
-    wrong_counts = load_wrong_counts("data/wrong_counts.json")
+    wrong_counts, wrong_counts_corrupt = load_wrong_counts("data/wrong_counts.json")
 
-    stats = load_topic_stats("data/topic_stats.json")
+    stats, stats_corrupt = load_topic_stats("data/topic_stats.json")
+
+    if wrong_counts_corrupt:
+        print("\nWrong counts file is corrupt; wrong counts will not be saved.")
+
+    if stats_corrupt:
+        print("\nTopic stats file is corrupt; topic stats will not be saved.")
 
     quiz_questions = build_quiz_list(questions, wrong_counts)
 
@@ -41,23 +47,33 @@ def start_quiz():
     except KeyboardInterrupt:
         print("\nQuiz interrupted!")
 
-        save_wrong_counts("data/wrong_counts.json", wrong_counts)
-        save_topic_stats("data/topic_stats.json", stats)
+        if not wrong_counts_corrupt:
+            save_wrong_counts("data/wrong_counts.json", wrong_counts)
+
+        if not stats_corrupt:
+            save_topic_stats("data/topic_stats.json", stats)
 
         return
 
-    save_wrong_counts("data/wrong_counts.json", wrong_counts)
+    if not wrong_counts_corrupt:
+        save_wrong_counts("data/wrong_counts.json", wrong_counts)
 
-    save_topic_stats("data/topic_stats.json", stats)
+    if not stats_corrupt:
+        save_topic_stats("data/topic_stats.json", stats)
 
-    save_result("data/history.json", correct, len(quiz_questions))
+    if not save_result("data/history.json", correct, len(quiz_questions)):
+        print("\nHistory file is corrupt; result was not saved.")
 
     print("\nQuiz completed!")
 
 
 def show_history():
     """Display the history"""
-    history = load_history("data/history.json")
+    history, is_corrupt = load_history("data/history.json")
+
+    if is_corrupt:
+        print("\nHistory file is corrupt")
+        return
 
     if not history:
         print("\nNo history yet")
@@ -71,12 +87,17 @@ def show_history():
 
 def show_topic_stats():
     """Display the topic stats"""
-    stats = load_topic_stats("data/topic_stats.json")
-    percentages = topic_percentages(stats)
+    stats, is_corrupt = load_topic_stats("data/topic_stats.json")
+
+    if is_corrupt:
+        print("\nTopic stats file is corrupt")
+        return
 
     if not stats:
         print("\nNo topic stats yet")
         return
+
+    percentages = topic_percentages(stats)
 
     for topic, percentage in percentages.items():
         print(f"\n{topic}: {percentage:.1f}%")
