@@ -5,8 +5,8 @@ from history import update_wrong_count, update_topic_stats
 
 def check_answer(user_answer, correct_answer):
     """Check if the answer is correct"""
-    user_answer = user_answer.lower().strip()
-    correct_answer = correct_answer.lower().strip()
+    user_answer = user_answer.lower().strip().replace("()", "").replace("std::", "")
+    correct_answer = correct_answer.lower().strip().replace("()", "").replace("std::", "")
 
     return user_answer == correct_answer
 
