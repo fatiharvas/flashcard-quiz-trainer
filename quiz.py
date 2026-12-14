@@ -27,9 +27,12 @@ def run_quiz(questions, wrong_counts, topic_stats):
     random.shuffle(questions)
 
     score = 0
+    total_questions = len(questions)
 
-    for question in questions:
+    for question_number, question in enumerate(questions, start=1):
+        print(f"Question: {question_number}/{total_questions}")
         print(f"[{question.topic}] {question.question} (q: quit, ?: don't know)")
+
         answer = input("Your answer: ")
 
         if answer.strip().lower() == "q":
