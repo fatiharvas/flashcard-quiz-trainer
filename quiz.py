@@ -33,7 +33,11 @@ def run_quiz(questions, wrong_counts, topic_stats):
         print(f"Question: {question_number}/{total_questions}")
         print(f"[{question.topic}] {question.question} (q: quit, ?: don't know)")
 
-        answer = input("Your answer: ")
+        while True:
+            answer = input("Your answer: ")
+
+            if answer.strip():
+                break
 
         if answer.strip().lower() == "q":
             return None
