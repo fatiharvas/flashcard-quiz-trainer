@@ -44,7 +44,7 @@ def start_quiz():
     try:
         correct = run_quiz(quiz_questions, wrong_counts, stats)
 
-    except KeyboardInterrupt:
+    except (KeyboardInterrupt, EOFError):
         print("\nQuiz interrupted!")
 
         if not wrong_counts_corrupt:
@@ -107,7 +107,13 @@ def main():
     """Run the main program loop"""
     while True:
         show_menu()
-        choice = input("│  Select an option (1-4): ").strip()
+
+        try:
+            choice = input("│  Select an option (1-4): ").strip()
+        except (KeyboardInterrupt, EOFError):
+            print("\nGoodbye!")
+            break
+
         print("╰──────────────────────────────────╯")
 
         if choice == "1":
