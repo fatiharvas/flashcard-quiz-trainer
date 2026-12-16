@@ -1,5 +1,4 @@
 import random
-from questions import load_questions
 from history import update_wrong_count, update_topic_stats
 
 QUIZ_SIZE = 10
@@ -67,8 +66,3 @@ def run_quiz(questions, wrong_counts, topic_stats):
 
     print(f"Score: {score}/{len(questions)}")
     return score
-
-
-if __name__ == "__main__":
-    loaded_questions = load_questions("data/questions.json")
-    run_quiz(loaded_questions, {}, {})
