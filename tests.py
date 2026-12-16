@@ -1,5 +1,6 @@
 from quiz import check_answer, build_quiz_list
 from questions import Question
+from history import update_wrong_count
 
 
 def test_check_answer():
@@ -40,7 +41,29 @@ def test_build_quiz_list():
     assert wrong_total == 5
 
 
+def test_update_wrong_count():
+    """Test the wrong count limits"""
+    counts = {}
+
+    update_wrong_count(counts, 1, False)
+    assert counts["1"] == 1
+
+    for attempt in range(3):
+        update_wrong_count(counts, 1, False)
+
+    assert counts["1"] == 3
+
+    update_wrong_count(counts, 1, True)
+    assert counts["1"] == 2
+
+    for attempt in range(3):
+        update_wrong_count(counts, 1, True)
+
+    assert counts["1"] == 0
+
+
 if __name__ == "__main__":
     test_check_answer()
     test_build_quiz_list()
+    test_update_wrong_count()
     print("All tests passed")
