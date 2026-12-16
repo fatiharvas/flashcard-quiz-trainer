@@ -42,6 +42,7 @@ def run_quiz(questions, wrong_counts, topic_stats):
     total_questions = len(questions)
 
     for question_number, question in enumerate(questions, start=1):
+        print()
         print(f"Question: {question_number}/{total_questions}")
         print(f"[{question.topic}] {question.question} (q: quit, ?: don't know)")
 
@@ -61,6 +62,8 @@ def run_quiz(questions, wrong_counts, topic_stats):
         if is_correct:
             score += 1
             print("Correct!")
+        elif answer.strip() == "?":
+            print(f"Correct answer: {question.answer}")
         else:
             print(f"Wrong! Correct answer: {question.answer}")
 

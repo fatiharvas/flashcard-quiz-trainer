@@ -3,7 +3,9 @@ import json
 
 class Question:
     """Represents a quiz question"""
+
     def __init__(self, question_id, topic, question, answer):
+        """Store the id, topic, question and answer"""
         self.id = question_id
         self.topic = topic
         self.question = question
@@ -45,4 +47,3 @@ def load_questions(path):
 
     except (FileNotFoundError, ValueError, KeyError):
         return []
-
