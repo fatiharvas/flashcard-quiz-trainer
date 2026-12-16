@@ -1,4 +1,5 @@
-from quiz import check_answer
+from quiz import check_answer, build_quiz_list
+from questions import Question
 
 
 def test_check_answer():
@@ -11,6 +12,35 @@ def test_check_answer():
     assert not check_answer("pop", "append")
 
 
+def test_build_quiz_list():
+    """Test the quiz question selection rules"""
+    questions = []
+
+    for question_id in range(1, 21):
+        questions.append(Question(question_id, "Topic", "Question", "Answer"))
+
+    wrong_counts = {}
+
+    for question_id in range(1, 9):
+        wrong_counts[str(question_id)] = 1
+
+    quiz_list = build_quiz_list(questions, wrong_counts)
+
+    ids = set()
+    wrong_total = 0
+
+    for question in quiz_list:
+        ids.add(question.id)
+
+        if question.id <= 8:
+            wrong_total += 1
+
+    assert len(quiz_list) == 10
+    assert len(ids) == 10
+    assert wrong_total == 5
+
+
 if __name__ == "__main__":
     test_check_answer()
+    test_build_quiz_list()
     print("All tests passed")
