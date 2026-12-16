@@ -67,36 +67,56 @@ def show_history():
     """Display the history"""
     history, is_corrupt = load_history("data/history.json")
 
+    print()
+    print("╭──────────────────────────────────╮")
+    print("│          SCORE HISTORY           │")
+    print("├──────────────────────────────────┤")
+
     if is_corrupt:
-        print("\nHistory file is corrupt")
-        return
+        print("│  History file is corrupt         │")
+    elif not history:
+        print("│  No history yet                  │")
+    else:
+        for record in history:
+            print(f"│  {record['date']}   {record['correct']}/{record['total']}")
 
-    if not history:
-        print("\nNo history yet")
-        return
+    print("├──────────────────────────────────┤")
 
-    for record in history:
-        print(f"\nDate: {record['date']}")
-        print(f"Correct: {record['correct']}")
-        print(f"Total: {record['total']}")
+    try:
+        input("│  Press Enter to go back: ")
+    except (KeyboardInterrupt, EOFError):
+        print()
+
+    print("╰──────────────────────────────────╯")
 
 
 def show_topic_stats():
     """Display the topic stats"""
     stats, is_corrupt = load_topic_stats("data/topic_stats.json")
 
+    print()
+    print("╭──────────────────────────────────╮")
+    print("│           TOPIC STATS            │")
+    print("├──────────────────────────────────┤")
+
     if is_corrupt:
-        print("\nTopic stats file is corrupt")
-        return
+        print("│  Topic stats file is corrupt     │")
+    elif not stats:
+        print("│  No topic stats yet              │")
+    else:
+        percentages = topic_percentages(stats)
 
-    if not stats:
-        print("\nNo topic stats yet")
-        return
+        for topic, percentage in percentages.items():
+            print(f"│  {topic}: {percentage:.1f}%")
 
-    percentages = topic_percentages(stats)
+    print("├──────────────────────────────────┤")
 
-    for topic, percentage in percentages.items():
-        print(f"\n{topic}: {percentage:.1f}%")
+    try:
+        input("│  Press Enter to go back: ")
+    except (KeyboardInterrupt, EOFError):
+        print()
+
+    print("╰──────────────────────────────────╯")
 
 
 def main():
