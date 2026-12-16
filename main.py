@@ -45,32 +45,17 @@ def start_quiz():
         correct = run_quiz(quiz_questions, wrong_counts, stats)
 
     except (KeyboardInterrupt, EOFError):
-        print("\nQuiz interrupted!")
-
-        if not wrong_counts_corrupt:
-            save_wrong_counts("data/wrong_counts.json", wrong_counts)
-
-        if not stats_corrupt:
-            save_topic_stats("data/topic_stats.json", stats)
-
-        return
-
-    if correct is None:
-        print("\nQuiz exited!")
-
-        if not wrong_counts_corrupt:
-            save_wrong_counts("data/wrong_counts.json", wrong_counts)
-
-        if not stats_corrupt:
-            save_topic_stats("data/topic_stats.json", stats)
-
-        return
+        correct = None
 
     if not wrong_counts_corrupt:
         save_wrong_counts("data/wrong_counts.json", wrong_counts)
 
     if not stats_corrupt:
         save_topic_stats("data/topic_stats.json", stats)
+
+    if correct is None:
+        print("\nQuiz stopped!")
+        return
 
     if not save_result("data/history.json", correct, len(quiz_questions)):
         print("\nHistory file is corrupt; result was not saved.")
