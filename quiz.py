@@ -2,6 +2,9 @@ import random
 from questions import load_questions
 from history import update_wrong_count, update_topic_stats
 
+QUIZ_SIZE = 10
+WRONG_LIMIT = 5
+
 
 def check_answer(user_answer, correct_answer):
     """Check if the answer is correct"""
@@ -12,12 +15,22 @@ def check_answer(user_answer, correct_answer):
 
 
 def build_quiz_list(questions, wrong_counts):
-    """Repeat questions based on wrong counts"""
-    quiz_list = []
+    """Choose 10 questions, with priority for up to 5 wrong ones"""
+    wrong_questions = []
+    other_questions = []
 
     for question in questions:
-        wrong_count = wrong_counts.get(str(question.id), 0)
-        quiz_list.extend(([question] * (wrong_count + 1)))
+        if wrong_counts.get(str(question.id), 0) > 0:
+            wrong_questions.append(question)
+        else:
+            other_questions.append(question)
+
+    random.shuffle(wrong_questions)
+    random.shuffle(other_questions)
+
+    quiz_list = wrong_questions[:WRONG_LIMIT]
+    quiz_list.extend(other_questions[:QUIZ_SIZE - len(quiz_list)])
+    quiz_list.extend(wrong_questions[WRONG_LIMIT:WRONG_LIMIT + QUIZ_SIZE - len(quiz_list)])
 
     return quiz_list
 
