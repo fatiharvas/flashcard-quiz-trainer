@@ -46,11 +46,3 @@ def load_questions(path):
     except (FileNotFoundError, ValueError, KeyError):
         return []
 
-
-if __name__ == "__main__":
-
-    loaded_questions = load_questions("data/questions.json")
-    print("Questions loaded", len(loaded_questions))
-
-    for q in loaded_questions:
-        print(q.topic, q.question)
