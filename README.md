@@ -61,6 +61,7 @@ tests.py           # function tests
 requirements.txt   # no extra packages
 data/              # JSON data files
 images/            # README screenshots
+notebooks/         # Jupyter Notebook for project documentation and demonstration
 ```
 
 ## Contribution
