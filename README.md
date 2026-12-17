@@ -41,12 +41,12 @@ Run the program from the project folder, otherwise it cannot find the data files
 
 ## Data
 
-| File                     | Content             | Source                 |
-|--------------------------|---------------------|------------------------|
-| `data/questions.json`    | 30 quiz questions   | Written by me          |
-| `data/history.json`      | Score history       | Created by the program |
-| `data/wrong_counts.json` | Wrong answer counts | Created by the program |
-| `data/topic_stats.json`  | Topic statistics    | Created by the program |
+| File | Content | Source | Licence / terms of use |
+|---|---|---|---|
+| `data/questions.json` | 30 quiz questions | [Written by me](https://github.com/fatiharvas/flashcard-quiz-trainer) | Educational use |
+| `data/history.json` | Score history | Created by the program | – |
+| `data/wrong_counts.json` | Wrong answer counts | Created by the program | – |
+| `data/topic_stats.json` | Topic statistics | Created by the program | – |
 
 The project does not use any real personal data.
 
