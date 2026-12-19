@@ -35,6 +35,16 @@ python main.py
 
 Run the program from the project folder, otherwise it cannot find the data files.
 
+### Tests
+
+To run the tests, use this command in the project folder:
+
+```
+python tests.py
+```
+
+If all tests pass, the program prints "All tests passed".
+
 ## Sample output
 
 ![Quiz with a correct and a wrong answer](images/sample_output.png)
@@ -78,5 +88,5 @@ This project was entirely developed by me.
 
 ## Report and Video
 
-- Report: To be added later.
+- Report: The report consists of this README and `notebooks/project.ipynb`.
 - Video: To be added later.
