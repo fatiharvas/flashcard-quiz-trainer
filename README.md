@@ -74,6 +74,10 @@ images/            # README screenshots
 notebooks/         # Jupyter Notebook for project documentation and demonstration
 ```
 
+Module dependencies and data files:
+![Module dependency diagram](images/diagram.png)
+
+
 ## Contribution
 
 This project was entirely developed by me.
