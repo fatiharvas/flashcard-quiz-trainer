@@ -7,6 +7,8 @@ WRONG_LIMIT = 5
 
 def check_answer(user_answer, correct_answer):
     """Check if the answer is correct"""
+
+    # Ignore differences in case, spaces, (), and std::
     user_answer = user_answer.lower().strip().replace("()", "").replace("std::", "")
     correct_answer = correct_answer.lower().strip().replace("()", "").replace("std::", "")
 
@@ -18,6 +20,7 @@ def build_quiz_list(questions, wrong_counts):
     wrong_questions = []
     other_questions = []
 
+    # Separate questions into previously wrong and other questions
     for question in questions:
         if wrong_counts.get(str(question.id), 0) > 0:
             wrong_questions.append(question)
@@ -27,6 +30,7 @@ def build_quiz_list(questions, wrong_counts):
     random.shuffle(wrong_questions)
     random.shuffle(other_questions)
 
+    # Select up to 5 previously wrong questions first
     quiz_list = wrong_questions[:WRONG_LIMIT]
     quiz_list.extend(other_questions[:QUIZ_SIZE - len(quiz_list)])
     quiz_list.extend(wrong_questions[WRONG_LIMIT:WRONG_LIMIT + QUIZ_SIZE - len(quiz_list)])
@@ -46,12 +50,14 @@ def run_quiz(questions, wrong_counts, topic_stats):
         print(f"Question: {question_number}/{total_questions}")
         print(f"[{question.topic}] {question.question} (q: quit, ?: don't know)")
 
+        # Ask again if the answer is empty
         while True:
             answer = input("Your answer: ")
 
             if answer.strip():
                 break
 
+        # Quit the quiz without saving a score
         if answer.strip().lower() == "q":
             return None
 

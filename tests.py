@@ -22,6 +22,7 @@ def test_build_quiz_list():
 
     wrong_counts = {}
 
+    # Mark the first 8 questions as previously wrong
     for question_id in range(1, 9):
         wrong_counts[str(question_id)] = 1
 
@@ -48,6 +49,7 @@ def test_update_wrong_count():
     update_wrong_count(counts, 1, False)
     assert counts["1"] == 1
 
+    # Test that the wrong count does not exceed 3
     for attempt in range(3):
         update_wrong_count(counts, 1, False)
 

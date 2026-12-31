@@ -44,9 +44,11 @@ def start_quiz():
     try:
         correct = run_quiz(quiz_questions, wrong_counts, stats)
 
+    # Handle Ctrl+C or end of input without crashing the program
     except (KeyboardInterrupt, EOFError):
         correct = None
 
+    # Save progress even if the quiz is interrupted
     if not wrong_counts_corrupt:
         save_wrong_counts("data/wrong_counts.json", wrong_counts)
 

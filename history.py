@@ -7,8 +7,12 @@ def load_json(path, expected_type, empty_value):
     try:
         with open(path, "r", encoding="utf-8") as file:
             data = json.load(file)
+
+    # Return an empty value if the file does not exist yet
     except FileNotFoundError:
         return empty_value, False
+
+    # Handle invalid JSON data
     except ValueError:
         return empty_value, True
 
@@ -95,13 +99,17 @@ def save_wrong_counts(path, counts):
 
 def update_wrong_count(counts, question_id, is_correct):
     """Update the wrong count of a question"""
+
+    # Convert the question ID to a string for JSON keys
     question_id = str(question_id)
 
     current_count = counts.get(question_id, 0)
 
+    # Decrease the count without going below 0
     if is_correct:
         counts[question_id] = max(0, current_count - 1)
     else:
+        # Increase the count without going above 3
         counts[question_id] = min(3, current_count + 1)
 
     return counts
@@ -150,6 +158,7 @@ def topic_percentages(stats):
         total = data["total"]
         correct = data["correct"]
 
+        # Avoid division by zero
         if total == 0:
             percentages[topic] = 0
         else:
@@ -162,6 +171,7 @@ def save_result(path, correct, total):
     """Add a new quiz result to the history file"""
     history, is_corrupt = load_history(path)
 
+    # Do not overwrite a corrupted history file
     if is_corrupt:
         return False
 

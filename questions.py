@@ -20,6 +20,7 @@ def load_questions(path):
         with open(path, encoding="utf-8") as file:
             data = json.load(file)
 
+        # Check if the JSON data is a list
         if not isinstance(data, list):
             return []
 
@@ -45,5 +46,6 @@ def load_questions(path):
 
         return questions
 
+    # Return an empty list if the file is missing or invalid
     except (FileNotFoundError, ValueError, KeyError):
         return []
